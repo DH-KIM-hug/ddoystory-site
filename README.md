@@ -20,7 +20,7 @@
 3. 그림은 `assets/` 에 넣고, 작품 페이지에서는 `../assets/` 로 부릅니다.
 4. 루트 `index.html` 의 `article.card` 하나를 복사해 붙이고 세로 꼬리 글자 번호(`No. 02`), 링크, 그림, 글을 바꿉니다.
 5. 루트 바닥글의 지원·처리방침 링크 목록에 새 작품을 더합니다.
-6. App Store 주소는 각 페이지 맨 아래 스크립트의 `APP_STORE_URL` 이나 단추의 `href` 에 넣습니다.
+6. 홈과 작품 소개에 있는 각 `a[data-appstore]`의 `href`에 한국 App Store 주소를 `https://apps.apple.com/kr/app/id숫자` 형식으로 넣습니다. 영어 화면은 같은 앱 ID로 지역을 지정하지 않은 주소를 엽니다.
 
 ## 디자인 규칙
 

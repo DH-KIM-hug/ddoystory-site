@@ -163,6 +163,9 @@ html[lang=ko] [data-l=en],html[lang=en] [data-l=ko]{display:none!important}
   .store{width:100%}
   .foot{font-size:14px}
 }
+@media (max-width:374px){
+  .store{gap:7px;padding-inline:10px;font-size:15px;letter-spacing:0}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .store:hover{transform:none}
