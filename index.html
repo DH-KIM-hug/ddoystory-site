@@ -25,6 +25,7 @@
 <script defer fetchpriority="high" src="assets/vendor/gsap/gsap.min.js" onerror="document.documentElement.classList.remove('mo')"></script>
 <script defer fetchpriority="high" src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
 <script defer fetchpriority="high" src="assets/motion.js"></script>
+<script defer src="assets/playbook.js"></script>
 <style>
 /* 스튜디오 홈(v14): 매끈한 색 카드지.
    첫 화면 = 왼쪽 제목 + 오른쪽 종이 무대(아치 틀·감빛 커튼, 하늘 배경, 뛰는 여우, 손 흔드는 토끼), 종이비행기와 금색 점선 궤적.
@@ -86,6 +87,20 @@
 #playbook{scroll-margin-top:32px;margin-bottom:calc(var(--bo) * 2.4 + clamp(32px,4vw,54px))}
 #playbook .win{aspect-ratio:1680/1064;border-radius:52% 48% 36% 64% / 48% 53% 47% 52%}
 #playbook .app-id p{color:var(--pine);font:700 1rem/1.6 var(--serif);letter-spacing:.03em}
+/* 조약돌의 테두리와 안쪽 그림자는 고정하고 한 장 너비만큼 그림을 넘긴다. */
+.playbook-scenes{position:absolute;inset:0;display:flex}
+.playbook-scenes > *{flex:0 0 100%;min-width:0;height:100%}
+.playbook-scenes img{width:100%;height:100%;object-fit:cover}
+.playbook-cover{overflow:hidden;background:#FCF0CF url("assets/playbook-paper.webp") center/cover}
+.playbook-cover img{object-fit:contain;transform:translateY(-11%) scale(1.05)}
+.scene-toggle{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;color:#402C21;cursor:pointer;touch-action:manipulation}
+.scene-toggle:focus-visible{outline:3px solid var(--pine);outline-offset:-5px}
+.scene-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scene-toggle svg{position:absolute;right:11%;bottom:13%;width:clamp(26px,3vw,34px);height:auto;background:#FFFCF0EB;border-radius:50%;box-shadow:var(--lift);fill:currentColor;transition:opacity .16s}
+.scene-toggle[aria-pressed=true] .play,.scene-toggle[aria-pressed=false] .pause{display:none}
+@media(hover:hover){
+  .scene-toggle[aria-pressed=true]:not(:hover,:focus-visible) svg{opacity:0}
+}
 
 /* ── 문의 + 땅 ── */
 .contact{display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:clamp(16px,2vw,28px)}
@@ -194,9 +209,29 @@
     <div class="card-in">
       <p class="vtail" aria-hidden="true" style="margin:0"><span class="tail" lang="en">No. 02</span><span class="vrule"></span><span class="tail" lang="en">Toki Toki Playbook</span></p>
       <figure class="win hole">
-        <img src="assets/playbook-patjuk.webp" width="1680" height="1064" loading="lazy" decoding="async"
-             alt="멍석이 호랑이를 돌돌 말자 팥죽할멈이 마당에서 두 손을 들고 웃어요."
-             data-alt-en="A tiger gets rolled up in a straw mat as Granny cheers in the courtyard.">
+        <div class="playbook-scenes">
+          <img src="assets/playbook-patjuk.webp" width="1680" height="1064" loading="lazy" decoding="async"
+               alt="멍석이 호랑이를 돌돌 말자 팥죽할멈이 마당에서 두 손을 들고 웃어요."
+               data-alt-en="A tiger gets rolled up in a straw mat as Granny cheers in the courtyard.">
+          <div class="playbook-cover" aria-hidden="true">
+            <img src="assets/playbook-friends.webp" width="1340" height="956" loading="lazy" decoding="async"
+                 alt="펼친 책 위에서 토끼와 곰이 돋보기로 무당벌레를 살펴봐요."
+                 data-alt-en="On an open book, a rabbit and a bear look at a ladybug through a magnifying glass.">
+          </div>
+          <img src="assets/playbook-rainbow.webp" width="1280" height="811" loading="lazy" decoding="async" aria-hidden="true"
+               alt="무지개 아래에서 먹구름이 비를 뿌리고 아이들이 물장구를 쳐요."
+               data-alt-en="Children splash in puddles as a smiling rain cloud drifts under a rainbow.">
+          <img src="assets/playbook-race.webp" width="1280" height="811" loading="lazy" decoding="async" aria-hidden="true"
+               alt="숲속 친구들이 북을 치며 토끼와 거북이의 달리기 시합을 응원해요."
+               data-alt-en="Woodland friends beat a drum and cheer as the hare and the tortoise race.">
+        </div>
+        <button type="button" class="scene-toggle" aria-pressed="true" hidden>
+          <span data-l="ko">그림 자동 넘김</span><span data-l="en" lang="en">Autoplay illustrations</span>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path class="pause" d="M10.5 9.5h4v13h-4zm7 0h4v13h-4z"/>
+            <path class="play" d="M12 8.5 24 16 12 23.5z"/>
+          </svg>
+        </button>
       </figure>
       <div class="card-tx">
         <div class="app-id">
@@ -206,7 +241,7 @@
             <p><span data-l="ko">출시 예정</span><span data-l="en" lang="en">Coming soon</span></p>
           </div>
         </div>
-        <p class="card-line"><span data-l="ko">팥죽할멈을 도와준 친구들을 찾아볼까요? 동화 39편 속 장면에서 숨은 그림과 달라진 곳을 찾아요. 미로를 풀고 그림도 색칠해요.</span><span data-l="en" lang="en">Can you spot the friends who helped Granny? Find hidden objects, spot the differences, solve mazes and color scenes inspired by 39 tales.</span></p>
+        <p class="card-line"><span data-l="ko">그림 속에 누가 숨어 있을까요? 동화 39편 속 장면에서 숨은 그림과 달라진 곳을 찾아요. 미로를 풀고 그림도 색칠해요.</span><span data-l="en" lang="en">Who’s hiding in the picture? Find hidden objects, spot the differences, solve mazes and color scenes inspired by 39 tales.</span></p>
         <ul class="meta">
           <li><span data-l="ko">3~5세</span><span data-l="en" lang="en">Ages 3–5</span></li>
           <li><span data-l="ko">한국어</span><span data-l="en" lang="en">Korean</span></li>
