@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>톡톡 놀이책 고객 지원 | ddoystory</title>
+<meta name="description" content="톡톡 놀이책의 놀이 방법, 언어 설정, 보호자 메뉴와 문의처를 안내합니다.">
+<link rel="icon" href="/assets/favicon-32.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FCFAF5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2B241D" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/assets/playbook-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap&amp;text=%EA%B0%9C%EA%B8%B0%EB%82%B4%EB%86%80%EB%8A%94%EB%AC%B8%EB%AC%BB%EB%B3%B4%EC%95%88%EC%9D%98%EC%9D%B4%EC%9D%B8%EC%9E%90%EC%A0%95%EC%A3%BC%EC%A7%88%EC%B1%85%ED%86%A1%ED%95%98">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@300;400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=block">
+<link rel="stylesheet" href="/assets/paper.css">
+
+
+
+
+<style>
+/* 읽는 페이지(v14): 매끈한 색 카드지. 넓은 화면 = 왼쪽 제목 칸 + 오른쪽 본문 칸(카드). 머리 조각 하나(봉투·자물쇠), 바닥 = 얇은 언덕 띠. */
+.docgrid{position:relative;display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,6.8fr);gap:clamp(28px,4vw,72px);align-items:start;padding-top:clamp(32px,4vw,60px)}
+.dochead{position:sticky;top:28px}
+.docgrid .title{display:flex;align-items:center;gap:16px;padding:0;margin:0;max-width:none}
+.title > img{width:60px;height:60px;border-radius:14px;box-shadow:var(--lift);flex:none}
+.title h1{margin:0;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.25;letter-spacing:.02em}
+.title p{margin:4px 0 0;color:var(--sub);font-size:15px;line-height:1.6}
+.head-piece{position:absolute;pointer-events:none;z-index:4;filter:drop-shadow(0 2px 2px rgba(var(--sh),.22)) drop-shadow(0 8px 10px rgba(var(--sh),.14))}
+.doc{min-width:0}
+.doc .col{max-width:760px;padding:0;margin:0}
+.doc a{color:var(--link);text-underline-offset:.22em}
+.doc h2{margin:0 0 12px;font-size:1.3rem;line-height:1.45}
+.doc p{margin:0 0 10px}
+.tail-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(48px,6vw,96px);padding-top:14px}
+.tail-row::before{content:"";position:absolute;left:var(--gutter);right:var(--gutter);top:0;height:1px;background:var(--gold)}
+.land.thin{margin-top:clamp(12px,2vw,24px)}
+.land.thin .hills > img{height:clamp(60px,7vw,120px);min-height:0;object-fit:cover;object-position:50% 0}
+.land.thin .soil{margin-top:clamp(-40px,-2.6vw,-24px)}
+@media (max-width:900px){
+  .docgrid{grid-template-columns:minmax(0,1fr)}
+  .dochead{position:relative;top:auto}
+}
+@media (max-width:640px){
+  .title > img{width:52px;height:52px;border-radius:12px}
+  .crumbs .brand{font-size:17px;letter-spacing:.14em}
+  .tail-row .mid{display:none}
+}
+
+html[lang=ko] h1 .en,html[lang=en] h1 .ko{display:none}
+.head-piece.env{width:clamp(150px,15vw,230px);right:calc(var(--gutter) - 8px);top:clamp(4px,1.4vw,20px);transform:rotate(-8deg)}
+.doc .col{padding-top:clamp(80px,7vw,120px)}
+/* 문의 = 흰 카드 + 연두 밑장, 왼쪽 위 분홍 봉투 조각 */
+.doc [data-l] > section:first-child{--back:var(--leaf);--bo:16px;position:relative;background:var(--card);border-radius:3px;margin:0 var(--bo) calc(var(--bo) * 3.2);padding:clamp(76px,6vw,92px) clamp(22px,3vw,40px) clamp(22px,3vw,34px);color:#33261B;
+  box-shadow:0 1px 1px rgba(var(--sh),.14),0 3px 6px -2px rgba(var(--sh),.2),0 calc(var(--bo) * 1.3) 0 var(--bo) var(--back),0 calc(var(--bo) * 1.3 + 1px) 1px var(--bo) rgba(var(--sh),.2),0 calc(var(--bo) * 1.3 + 8px) 16px calc(var(--bo) - 4px) rgba(var(--sh),.14)}
+.doc [data-l] > section:first-child::before{content:"";position:absolute;left:clamp(22px,3vw,40px);top:clamp(24px,2.4vw,32px);width:56px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 40'%3E%3Crect x='1' y='1' width='54' height='38' rx='3' fill='%23F2B8A8'/%3E%3Cpath d='M3 4l25 19L53 4' fill='none' stroke='%23E39A88' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(46,36,28,.25)) drop-shadow(0 3px 3px rgba(46,36,28,.12))}
+.doc [data-l] > section:first-child h2{color:#4A3424}
+.doc [data-l] > section:first-child a:not(.x){color:#A8441A}
+.doc .contact{margin:0 0 16px}
+.doc .contact a{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:8px 24px;border-radius:999px;background:var(--act);color:#FFF8EE!important;text-decoration:none;font-weight:700;font-size:1.05rem;letter-spacing:.03em;box-shadow:0 1px 1px rgba(var(--sh),.25),-3px 4px 0 var(--act-under),-3px 6px 6px -2px rgba(var(--sh),.28);overflow-wrap:anywhere;transition:transform .2s var(--ease)}
+.doc .contact a:hover{transform:translate(1px,-2px)}
+.doc [data-l] > section + section{padding-top:clamp(8px,1vw,16px)}
+.doc [data-l] > section:last-child{padding-top:clamp(28px,3vw,40px);margin-top:clamp(20px,2vw,32px);border-top:1px solid var(--gold)}
+/* 자주 묻는 질문 = 왼쪽 위에 색 꼬리표가 달린 흰 카드 목록 */
+.doc dl{margin:0;display:flex;flex-direction:column;gap:clamp(26px,2.6vw,34px);padding:18px 0 0 22px}
+.doc dl > div{--tab:var(--persimmon);position:relative;background:var(--card);border-radius:3px;padding:20px clamp(20px,2.6vw,32px) 22px;color:#33261B;box-shadow:0 1px 1px rgba(var(--sh),.14),0 4px 9px -3px rgba(var(--sh),.2)}
+.doc dl > div::before{content:"";position:absolute;z-index:-1;left:-22px;top:-14px;width:96px;height:76px;background:var(--tab);border-radius:4px 26px 0 4px;box-shadow:0 1px 1px rgba(var(--sh),.2),0 3px 5px -2px rgba(var(--sh),.2)}
+.doc dl > div:nth-child(6n+2){--tab:var(--leaf)}
+.doc dl > div:nth-child(6n+3){--tab:var(--straw)}
+.doc dl > div:nth-child(6n+4){--tab:var(--sky)}
+.doc dl > div:nth-child(6n+6){--tab:var(--leaf)}
+.doc dt{font-weight:700;line-height:1.6}
+.doc dd{margin:6px 0 0;color:#6E5A4A}
+@media (max-width:900px){
+  .doc .col{padding-top:24px}
+  .head-piece.env{width:clamp(110px,30vw,170px);top:clamp(70px,16vw,110px)}
+}
+@media (max-width:640px){
+  .doc .col{padding-top:64px}
+  .head-piece.env{top:126px}
+}
+</style>
+<style>footer .biz{margin:0;padding:0 0 22px;font-size:.78rem;line-height:1.6;opacity:.72;letter-spacing:.01em}</style>
+
+<link rel="canonical" href="https://ddoystory.com/playbook/support/">
+<link rel="alternate" hreflang="ko" href="https://ddoystory.com/playbook/support/">
+<link rel="alternate" hreflang="en" href="https://ddoystory.com/playbook/en/support/">
+<style>
+  .doc .col,.doc .title{min-width:0}
+  .doc p,.doc dd,.doc dt,.sheetdoc,.crumbs{overflow-wrap:anywhere}
+  .doc p:last-child{margin-bottom:0}
+  .title h1{word-break:keep-all;text-wrap:balance}
+  .lang a,.related a,.mast .brand,.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .lang a{min-width:44px;justify-content:center}
+  .lang [aria-current]{text-decoration:underline;text-underline-offset:5px}
+  .doc .contact a{max-width:100%;overflow-wrap:anywhere}
+  .doc .related a{font-weight:700}
+  .doc .related{margin-top:24px}
+  .sheetdoc h2{position:relative}
+  .sheetdoc h2:before{content:"";display:inline-block;vertical-align:middle;width:12px;height:12px;background:var(--leaf);border-radius:3px 7px 3px 3px;margin-right:10px}
+  .sheetdoc h2:nth-of-type(even):before{background:var(--persimmon)}
+  @media(max-width:600px){.mast .crumbs .sl,.mast .crumbs .tail{display:none}.doc .contact a{font-size:16px;padding:10px 13px}.doc .contact a:before{display:none}.docgrid .title{gap:12px}.title > img{width:52px;height:52px}.doc .col{width:100%}}
+  @media(max-width:385px){.doc .contact a{padding:8px 9px;font-size:15px}.doc .head-piece{max-width:80px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="wrap mast">
+<nav class="crumbs" aria-label="페이지 이동">
+  <a class="brand" href="/#ko" lang="en">ddoystory</a>
+  <span class="sl" aria-hidden="true">/</span>
+  <a class="tail" href="/#playbook">톡톡 놀이책</a>
+</nav>
+<span class="rule" aria-hidden="true"></span>
+<div class="tails"><nav class="lang" aria-label="언어"><a href="/playbook/support/" lang="ko" hreflang="ko" aria-current="page">KO</a><a href="/playbook/en/support/" lang="en" hreflang="en">EN</a></nav></div>
+</header>
+<div class="wrap docgrid">
+<img class="head-piece env" src="/assets/paper/envelope.webp" width="520" height="354" alt="" aria-hidden="true">
+<div class="dochead"><div class="title">
+  <img src="/assets/playbook-icon.png" width="60" height="60" alt="">
+  <div class="intro-tx"><h1>톡톡 놀이책</h1><p>고객 지원</p></div>
+</div></div>
+<main id="main" class="doc"><div class="col">
+<div data-l="ko">
+<section><h2>문의하기</h2>
+<p class="contact"><a href="mailto:hello@ddoystory.com">hello@ddoystory.com</a></p>
+<p>앱 버전과 기기 종류, 도움이 필요한 장면을 적어 보내 주세요. 어린이의 이름이나 사진 등 개인정보는 보내지 마세요.</p></section>
+<section><h2>자주 묻는 질문</h2>
+<dl>
+<div><dt>언어를 바꾸고 싶어요</dt><dd><p>첫 화면에서 스피커 옆의 EN을 누르면 영어로, 한글을 누르면 한국어로 바뀌어요. 언어를 바꿔도 완성 표시와 그림은 그대로 남아요.</p></dd></div>
+<div><dt>어떻게 시작하나요?</dt><dd><p>토끼는 숨은그림찾기, 사진을 찍는 여우는 다른그림찾기, 거북이는 미로북, 곰은 컬러링북이에요. 오른쪽 위에서 낮과 밤을 바꿀 수 있어요. 사진관은 동화 그림으로 놀아요. 카메라와 사진첩을 사용하지 않아요.</p></dd></div>
+<div><dt>동화 종류와 미로는 어떻게 고르나요?</dt><dd><p>아래 동물 책갈피를 짚고 옆으로 움직이면 이름을 볼 수 있어요. 손을 떼면 그 묶음이 열려요. 미로 정원에서는 화면을 짚고 울타리 옆을 훑어 보세요. 확대한 뒤에는 손가락으로 정원을 움직여요. 고개를 내민 친구를 톡 누르면 세 장면이 펼쳐져요. 어느 장면에서든 시작할 수 있어요. 끝까지 간 장면에는 별이 붙어요.</p></dd></div>
+<div><dt>그림이 작게 보여요</dt><dd><p>돋보기를 누르거나 손가락 두 개를 벌려 보세요. 확대한 뒤 손가락으로 밀면 그림이 움직여요. 비교하는 두 그림은 함께 움직여요. 다시 돋보기를 누르면 전체가 보여요. 휴대폰을 옆으로 돌려도 좋아요.</p></dd></div>
+<div><dt>미로를 다른 방향에서 보고 싶어요</dt><dd><p>동화 속 친구와 장면을 고른 다음, 주사위 옆의 초록색 보기 버튼을 눌러 보세요. 위에서 내려다보거나 앞, 왼쪽, 오른쪽에서 비스듬하게 볼 수 있어요. 바라보는 방향을 바꿔도 지나온 길과 모은 선물은 그대로예요.</p></dd></div>
+<div><dt>미로 끝에 도착했는데 문이 잠겨 있어요</dt><dd><p>금빛 테두리가 있는 그림부터 차례로 찾아가요. 기본에서는 두 곳, 도전에서는 세 곳을 들르면 문이 열려요. 지나온 길을 되짚을 수 있고, 손을 뗀 자리에서 다시 출발할 수 있어요. 전구를 누르면 다음 한 걸음을 보여 줘요. 주사위를 누르면 새로운 길로 바뀌어요.</p></dd></div>
+<div><dt>스티커는 어떻게 모으나요?</dt><dd><p>숨은 그림 찾기, 다른 그림 찾기, 미로를 한 쪽씩 마칠 때마다 스티커가 한 장씩 생겨요. 예전에 마친 쪽도 포함해요. 스티커북에서 그림자를 누르면 그 스티커를 받을 수 있는 쪽이 열려요. 나비, 별, 무지개는 처음부터 붙일 수 있어요.</p>
+<p>스티커를 누르거나 그림으로 끌어다 놓아 보세요. 같은 스티커를 여러 번 쓸 수 있어요. 그림에 붙인 스티커를 누르면 옮기거나 크기와 방향을 바꾸거나 떼어 낼 수 있어요. 위쪽 동화 제목을 누르면 다른 동화로 바꿀 수 있어요.</p></dd></div>
+<div><dt>퍼즐 난이도를 바꾸고 싶어요</dt><dd><p>4조각, 6조각, 12조각 중 하나를 고르세요. 조각을 끌어 놓거나 조각과 자리를 차례로 눌러요. ‘모으기’를 누르면 완성 그림을 볼 수 있고 ‘이어서 하기’를 누르면 맞추던 판으로 돌아와요. ‘흩어 놓기’는 선택한 판을 처음부터 다시 시작해요. 이미 받은 완료 표시는 남아요.</p></dd></div>
+<div><dt>칠한 그림은 어떻게 간직하나요?</dt><dd><p>색연필로 칠할 때마다 이 기기에 저장돼요. 같은 동화의 집을 다시 찾아보세요. 칠한 곳은 같은 색으로 남아 있어요. 되돌리기는 열어 둔 페이지에서만 쓸 수 있어요. 기기나 브라우저를 바꾸면 그림이 옮겨지지 않아요. 앱 삭제나 저장 데이터 삭제 전에 주의해 주세요.</p></dd></div>
+<div><dt>새로운 색은 어떻게 만드나요?</dt><dd><p>물감 섞기를 열어 두 가지 색을 누르고 ‘이 색으로 칠하기’를 고르세요. 새로 만든 색도 그림에 그대로 남아요.</p></dd></div>
+<div><dt>보호자 메뉴는 어디에 있나요?</dt><dd><p>첫 화면의 톱니바퀴를 눌러 보호자 메뉴를 고르거나 1초간 꾹 눌러 주세요. 계산 문제를 풀면 휴식 알림과 읽어 주기를 조절하고 놀이 기록을 볼 수 있어요. 메뉴를 닫거나 다른 앱으로 이동하면 다시 확인해요. 알림은 10분, 15분, 20분, 30분 중에서 고르며 놀이를 강제로 종료하지 않아요.</p></dd></div>
+<div><dt>소리와 움직임을 줄이고 싶어요</dt><dd><p>스피커를 누르면 바로 소리를 끌 수 있어요. 처음 화면의 톱니바퀴에서 움직임도 줄일 수 있어요. 기기에서 동작 줄이기를 켜면 그 설정을 따릅니다.</p></dd></div>
+</dl></section>
+<section><h2>개인정보 안내</h2><p class="related"><a href="/playbook/privacy/">톡톡 놀이책 · 개인정보 처리방침 →</a></p></section></div>
+</div></main>
+</div>
+<div class="wrap tail-row" aria-hidden="true"><span class="tail" lang="en">No. 02</span><span class="tail mid" lang="en">Apps &amp; Games</span><span class="tail" lang="en">Toki Toki Playbook</span></div>
+<footer class="land thin">
+  <div class="hills"><img src="/assets/paper/hills-a.webp" width="2172" height="363" alt="" loading="lazy" decoding="async"></div>
+  <div class="soil-sh"><div class="soil">
+    <div class="wrap foot">
+      <span class="tail" lang="en" aria-hidden="true">Playbook</span>
+      <span class="rule" aria-hidden="true"></span>
+      <ul aria-label="ddoystory"><li><a href="/#ko">ddoystory</a></li></ul>
+      <p><span data-l="ko">© 2026 또이다은 스튜디오 (DDO-YiDaEun Studio)</span><span data-l="en" lang="en">© 2026 DDO-YiDaEun Studio</span></p>
+    </div>
+    <div class="wrap"><p class="biz"><span data-l="ko">상호 또이다은 스튜디오 (DDO-YiDaEun Studio)&ensp; 대표 김동현&ensp; 사업자등록번호 407-07-29565</span><span data-l="en" lang="en">DDO-YiDaEun Studio&ensp; Representative Donghyun Kim&ensp; Business Reg. No. 407-07-29565</span></p></div>
+  </div></div>
+</footer>
+</body>
+</html>

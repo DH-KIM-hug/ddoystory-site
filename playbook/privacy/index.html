@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>톡톡 놀이책 개인정보 처리방침 | ddoystory</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FCFAF5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2B241D" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/assets/playbook-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap&amp;text=%EA%B0%84%EA%B0%9C%EA%B3%BC%EA%B8%B0%EB%82%B4%EB%84%B7%EB%86%80%EB%8A%94%EB%9D%BC%EB%A6%AC%EB%A6%B0%EB%AA%A9%EB%AC%B8%EB%B0%A9%EB%B2%95%EB%B3%B4%EC%82%AC%EC%96%B4%EC%98%A4%EC%99%80%EC%9A%A9%EC%9A%B0%EC%9D%98%EC%9D%B4%EC%9D%B8%EC%9E%90%EC%9E%A5%EC%A0%80%EC%A0%81%EC%A0%95%EC%A7%80%EC%B1%85%EC%B2%98%EC%B9%A8%ED%84%B0%ED%86%A1%ED%94%84%ED%95%98%ED%98%B8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@300;400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=block">
+<link rel="stylesheet" href="/assets/paper.css">
+
+
+
+
+<style>
+/* 읽는 페이지(v14): 매끈한 색 카드지. 넓은 화면 = 왼쪽 제목 칸 + 오른쪽 본문 칸(카드). 머리 조각 하나(봉투·자물쇠), 바닥 = 얇은 언덕 띠. */
+.docgrid{position:relative;display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,6.8fr);gap:clamp(28px,4vw,72px);align-items:start;padding-top:clamp(32px,4vw,60px)}
+.dochead{position:sticky;top:28px}
+.docgrid .title{display:flex;align-items:center;gap:16px;padding:0;margin:0;max-width:none}
+.title > img{width:60px;height:60px;border-radius:14px;box-shadow:var(--lift);flex:none}
+.title h1{margin:0;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.25;letter-spacing:.02em}
+.title p{margin:4px 0 0;color:var(--sub);font-size:15px;line-height:1.6}
+.head-piece{position:absolute;pointer-events:none;z-index:4;filter:drop-shadow(0 2px 2px rgba(var(--sh),.22)) drop-shadow(0 8px 10px rgba(var(--sh),.14))}
+.doc{min-width:0}
+.doc .col{max-width:760px;padding:0;margin:0}
+.doc a{color:var(--link);text-underline-offset:.22em}
+.doc h2{margin:0 0 12px;font-size:1.3rem;line-height:1.45}
+.doc p{margin:0 0 10px}
+.tail-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(48px,6vw,96px);padding-top:14px}
+.tail-row::before{content:"";position:absolute;left:var(--gutter);right:var(--gutter);top:0;height:1px;background:var(--gold)}
+.land.thin{margin-top:clamp(12px,2vw,24px)}
+.land.thin .hills > img{height:clamp(60px,7vw,120px);min-height:0;object-fit:cover;object-position:50% 0}
+.land.thin .soil{margin-top:clamp(-40px,-2.6vw,-24px)}
+@media (max-width:900px){
+  .docgrid{grid-template-columns:minmax(0,1fr)}
+  .dochead{position:relative;top:auto}
+}
+@media (max-width:640px){
+  .title > img{width:52px;height:52px;border-radius:12px}
+  .crumbs .brand{font-size:17px;letter-spacing:.14em}
+  .tail-row .mid{display:none}
+}
+
+.head-piece.lock{width:clamp(64px,6.4vw,100px);right:calc(var(--gutter) + clamp(30px,4vw,60px));top:clamp(4px,1vw,14px);transform:rotate(6deg)}
+/* 처리방침 = 하늘색 받침 위 긴 흰 문서 한 장 + 오른쪽 가장자리 색 책갈피(항목마다 하나, 누르면 그 항목으로) */
+.sheetdoc{--back:var(--sky);--bo:20px;position:relative;background:var(--card);border-radius:3px;margin:0 calc(var(--bo) + 24px) calc(var(--bo) * 2.4) var(--bo);padding:clamp(28px,4vw,56px) clamp(22px,4vw,56px) clamp(24px,3vw,44px);color:#33261B;
+  box-shadow:0 1px 1px rgba(var(--sh),.14),0 3px 6px -2px rgba(var(--sh),.2),0 calc(var(--bo) * .9) 0 var(--bo) var(--back),0 calc(var(--bo) * .9 + 1px) 1px var(--bo) rgba(var(--sh),.2),0 calc(var(--bo) * .9 + 8px) 18px calc(var(--bo) - 4px) rgba(var(--sh),.14)}
+.sheetdoc h1{margin:0 0 6px;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.35;color:#4A3424}
+.sheetdoc h2{color:#4A3424;margin-top:36px;scroll-margin-top:24px}
+.sheetdoc h1 + p{color:#6E5A4A;font-size:15.5px;padding-bottom:18px;border-bottom:1px solid var(--gold);margin-bottom:6px}
+.sheetdoc a{color:#A8441A}
+.sheetdoc ul{margin:0 0 12px;padding-left:1.3em}
+.sheetdoc li{margin:0 0 6px}
+.sheetdoc li::marker{color:var(--gold-ink)}
+.sheetdoc b{font-weight:700}
+.marks{position:absolute;top:0;right:0;width:0;height:100%}
+.mark{position:absolute;left:calc(var(--bo) - 6px);width:58px;height:44px;display:block;--c:var(--persimmon)}
+.mark::before{content:"";position:absolute;left:0;top:7px;width:100%;height:30px;background:var(--c);clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%);filter:drop-shadow(0 1px 1px rgba(46,36,28,.3))}
+.mark:hover::before,.mark:focus-visible::before{transform:translateX(4px)}
+.mark:nth-child(5n+2){--c:var(--leaf)}
+.mark:nth-child(5n+3){--c:var(--straw)}
+.mark:nth-child(5n+4){--c:var(--blush)}
+.mark:nth-child(5n+5){--c:var(--pine)}
+@media (max-width:640px){
+  .sheetdoc{--bo:12px;margin-right:calc(var(--bo) + 18px)}
+  .mark{width:40px}
+}
+</style>
+<style>footer .biz{margin:0;padding:0 0 22px;font-size:.78rem;line-height:1.6;opacity:.72;letter-spacing:.01em}</style>
+
+<link rel="canonical" href="https://ddoystory.com/playbook/privacy/">
+<link rel="alternate" hreflang="ko" href="https://ddoystory.com/playbook/privacy/">
+<link rel="alternate" hreflang="en" href="https://ddoystory.com/playbook/en/privacy/">
+<style>
+  .doc .col,.doc .title{min-width:0}
+  .doc p,.doc dd,.doc dt,.sheetdoc,.crumbs{overflow-wrap:anywhere}
+  .doc p:last-child{margin-bottom:0}
+  .title h1{word-break:keep-all;text-wrap:balance}
+  .lang a,.related a,.mast .brand,.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .lang a{min-width:44px;justify-content:center}
+  .lang [aria-current]{text-decoration:underline;text-underline-offset:5px}
+  .doc .contact a{max-width:100%;overflow-wrap:anywhere}
+  .doc .related a{font-weight:700}
+  .doc .related{margin-top:24px}
+  .sheetdoc h2{position:relative}
+  .sheetdoc h2:before{content:"";display:inline-block;vertical-align:middle;width:12px;height:12px;background:var(--leaf);border-radius:3px 7px 3px 3px;margin-right:10px}
+  .sheetdoc h2:nth-of-type(even):before{background:var(--persimmon)}
+  @media(max-width:600px){.mast .crumbs .sl,.mast .crumbs .tail{display:none}.doc .contact a{font-size:16px;padding:10px 13px}.doc .contact a:before{display:none}.docgrid .title{gap:12px}.title > img{width:52px;height:52px}.doc .col{width:100%}}
+  @media(max-width:385px){.doc .contact a{padding:8px 9px;font-size:15px}.doc .head-piece{max-width:80px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="wrap mast">
+<nav class="crumbs" aria-label="페이지 이동">
+  <a class="brand" href="/#ko" lang="en">ddoystory</a>
+  <span class="sl" aria-hidden="true">/</span>
+  <a class="tail" href="/#playbook">톡톡 놀이책</a>
+</nav>
+<span class="rule" aria-hidden="true"></span>
+<div class="tails"><nav class="lang" aria-label="언어"><a href="/playbook/privacy/" lang="ko" hreflang="ko" aria-current="page">KO</a><a href="/playbook/en/privacy/" lang="en" hreflang="en">EN</a></nav></div>
+</header>
+<div class="wrap docgrid">
+<img class="head-piece lock" src="/assets/paper/lock.webp" width="360" height="340" alt="" aria-hidden="true">
+<div class="dochead"><div class="title">
+  <img src="/assets/playbook-icon.png" width="60" height="60" alt="">
+  <div class="intro-tx"><strong>톡톡 놀이책</strong><p>개인정보 처리방침</p></div>
+</div></div>
+<main id="main" class="doc"><div class="col">
+<article class="sheetdoc"><h1>톡톡 놀이책 개인정보 처리방침</h1>
+<p>2026년 12월 23일 개정</p>
+<h2>어린이와 보호자</h2>
+<p>톡톡 놀이책은 3~5세 어린이와 가족이 함께 쓰는 앱입니다. 앱은 회원가입을 받지 않으며 이름, 생년월일, 사진, 목소리, 위치, 연락처를 요청하거나 수집하지 않습니다. 광고, 결제, 이용 분석 또는 추적 기능이 없습니다.</p>
+<h2>저장하는 내용과 목적</h2>
+<p>다시 펼쳐 놀 수 있도록 색칠한 칸의 색, 놀이별 완료 표시, 모은 스티커와 붙인 위치·크기·방향, 퍼즐 난이도와 맞춘 조각, 마지막으로 연 동화 묶음, 언어와 첫 화면 선택, 소리와 자동 읽기, 움직임, 휴식 알림 간격을 기기 안에 저장합니다. 보호자 확인 답과 놀이 시간은 기기에 기록하지 않습니다. 이 내용은 운영자에게 전송되지 않으며 제삼자에게 제공하거나 판매하지 않습니다.</p>
+<h2>인터넷과 오프라인 사용</h2>
+<p>설치형 앱에는 그림과 소리가 함께 들어 있습니다. 웹을 이용할 때는 페이지와 그림, 소리를 내려받기 위해 웹 서버에 접속합니다. 브라우저는 다음 놀이에 쓸 파일을 기기에 보관할 수 있습니다. 놀이 기록과 색칠한 그림은 웹 서버로 보내지 않습니다.</p>
+<h2>저장 기간과 지우는 방법</h2>
+<p>기기에 남은 기록은 앱을 완전히 삭제하거나 기기 설정에서 앱 데이터를 지울 때 삭제됩니다. 브라우저에서는 해당 사이트의 저장 데이터를 지우세요. 저장 공간이 부족하거나 임시 브라우저를 쓰면 기록이 남지 않을 수 있습니다. 운영자는 기기의 기록을 조회하거나 대신 복원할 수 없습니다.</p>
+<h2>문의</h2>
+<p>서비스 운영 및 개인정보 관련 문의는 <a href="mailto:hello@ddoystory.com">hello@ddoystory.com</a>으로 보내 주세요. 보호자의 문의에는 어린이의 개인 정보를 포함하지 마세요.</p><p class="related"><a href="/playbook/support/">톡톡 놀이책 · 고객 지원 →</a></p></article>
+</div></main>
+</div>
+<div class="wrap tail-row" aria-hidden="true"><span class="tail" lang="en">No. 02</span><span class="tail mid" lang="en">Apps &amp; Games</span><span class="tail" lang="en">Toki Toki Playbook</span></div>
+<footer class="land thin">
+  <div class="hills"><img src="/assets/paper/hills-b.webp" width="2172" height="414" alt="" loading="lazy" decoding="async"></div>
+  <div class="soil-sh"><div class="soil">
+    <div class="wrap foot">
+      <span class="tail" lang="en" aria-hidden="true">Playbook</span>
+      <span class="rule" aria-hidden="true"></span>
+      <ul aria-label="ddoystory"><li><a href="/#ko">ddoystory</a></li></ul>
+      <p><span data-l="ko">© 2026 또이다은 스튜디오 (DDO-YiDaEun Studio)</span><span data-l="en" lang="en">© 2026 DDO-YiDaEun Studio</span></p>
+    </div>
+    <div class="wrap"><p class="biz"><span data-l="ko">상호 또이다은 스튜디오 (DDO-YiDaEun Studio)&ensp; 대표 김동현&ensp; 사업자등록번호 407-07-29565</span><span data-l="en" lang="en">DDO-YiDaEun Studio&ensp; Representative Donghyun Kim&ensp; Business Reg. No. 407-07-29565</span></p></div>
+  </div></div>
+</footer>
+</body>
+</html>
